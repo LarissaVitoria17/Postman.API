@@ -1,0 +1,183 @@
+{
+	"info": {
+		"_postman_id": "05066401-411e-43ec-94c5-78b0922d7543",
+		"name": "Api Rest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47824089"
+	},
+	"item": [
+		{
+			"name": "listar",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http:/localhost:8080/contatos",
+					"host": [
+						"http"
+					],
+					"port": "",
+					"path": [
+						"localhost:8080",
+						"contatos"
+					]
+				},
+				"description": "## Get Contacts\n\nThis endpoint retrieves a list of contacts from the server. It is designed to provide users with access to the contact information stored in the system.\n\n### Request\n\n- **Method**: GET\n    \n- **URL**: `http://localhost:8080/contatos`\n    \n- **Request Body**: This endpoint does not require a request body as it is a GET request.\n    \n\n### Response\n\n- **Status Code**: 200 OK\n    \n- **Content-Type**: text/html\n    \n- **Response Body**: The response body is expected to be an HTML document containing the list of contacts. The exact format of the contacts will depend on the implementation but will typically include relevant contact details.\n    \n\n### Notes\n\n- Ensure that the server is running and accessible at the specified URL to successfully retrieve the contacts."
+			},
+			"response": []
+		},
+		{
+			"name": "cadastrar",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": \"Larissa Schardosin\",\r\n  \"responsavel\": \"RU-4511240\",\r\n  \"tarefa\": \"Banco de Dados\",\r\n  \"data\": \"20-08-2025\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/contatos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"contatos"
+					]
+				},
+				"description": "### Endpoint Description\n\nThis endpoint allows users to create a new contact by sending a POST request to `/contatos`.\n\n### Request Parameters\n\nThe request body must be in JSON format and include the following parameters:\n\n- **nome** (string): The name of the contact.\n    \n- **responsavel** (string): The identifier of the person responsible for the contact.\n    \n- **tarefa** (string): The task associated with the contact.\n    \n- **data** (string): The date related to the contact in the format DD-MM-YYYY.\n    \n\n### Example Request Body\n\n``` json\n{\n  \"nome\": \"Larissa Schardosin\",\n  \"responsavel\": \"RU-4511240\",\n  \"tarefa\": \"Banco de Dados\",\n  \"data\": \"20-08-2025\"\n}\n\n ```\n\n### Response Structure\n\nUpon a successful request, the server responds with a status code of 200 and a JSON object containing the following fields:\n\n- **id** (integer): The unique identifier assigned to the newly created contact.\n    \n- **nome** (string): The name of the contact (returned as an empty string in the response).\n    \n- **responsavel** (string): The identifier of the responsible person (returned as an empty string in the response).\n    \n- **tarefa** (string): The task associated with the contact (returned as an empty string in the response).\n    \n- **data** (string): The date related to the contact (returned as an empty string in the response).\n    \n\n### Example Response\n\n``` json\n{\n  \"id\": 0,\n  \"nome\": \"\",\n  \"responsavel\": \"\",\n  \"tarefa\": \"\",\n  \"data\": \"\"\n}\n\n ```"
+			},
+			"response": []
+		},
+		{
+			"name": "atualizar",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": \"Larissa Schardosin\",\r\n  \"responsavel\": \"RU-451124\",\r\n  \"tarefa\": \"Banco de Dados\",\r\n  \"data\": \"20-08-2025\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/contatos/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"contatos",
+						"1"
+					]
+				},
+				"description": "### Endpoint Description\n\nThis endpoint allows users to update an existing contact by sending an HTTP PUT request to `/contatos/{id}`, where `{id}` is the unique identifier of the contact to be updated.\n\n### Purpose\n\nThe purpose of this request is to modify the details of a specific contact in the system. Users can update the contact's name, responsible person, associated task, and related date.\n\n### Request Parameters\n\nThe request body must be in JSON format and include the following parameters:\n\n- **nome** (string): The name of the contact.\n    \n- **responsavel** (string): The identifier of the person responsible for the contact.\n    \n- **tarefa** (string): The task associated with the contact.\n    \n- **data** (string): The date related to the contact in the format DD-MM-YYYY.\n    \n\n### Expected Request Body Format\n\n``` json\n{\n  \"nome\": \"string\",\n  \"responsavel\": \"string\",\n  \"tarefa\": \"string\",\n  \"data\": \"DD-MM-YYYY\"\n}\n\n ```\n\n### Example Request Body\n\n``` json\n{\n  \"nome\": \"Larissa Schardosin\",\n  \"responsavel\": \"RU-451124\",\n  \"tarefa\": \"Banco de Dados\",\n  \"data\": \"20-08-2025\"\n}\n\n ```\n\n### Response Structure\n\nUpon a successful request, the server responds with a status code of 200 and a JSON object containing the following fields:\n\n- **id** (integer): The unique identifier assigned to the updated contact.\n    \n- **nome** (string): The name of the contact (returned as an empty string in the response).\n    \n- **responsavel** (string): The identifier of the responsible person (returned as an empty string in the response).\n    \n- **tarefa** (string): The task associated with the contact (returned as an empty string in the response).\n    \n- **data** (string): The date related to the contact (returned as an empty string in the response).\n    \n\n### Example Response\n\n``` json\n{\n  \"id\": 0,\n  \"nome\": \"\",\n  \"responsavel\": \"\",\n  \"tarefa\": \"\",\n  \"data\": \"\"\n}\n\n ```"
+			},
+			"response": []
+		},
+		{
+			"name": "deletar",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": \"Larissa Schardosin\",\r\n  \"responsavel\": \"RU-451124\",\r\n  \"tarefa\": \"Banco de Dados\",\r\n  \"data\": \"20-08-2025\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/contatos/2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"contatos",
+						"2"
+					]
+				},
+				"description": "### Endpoint Description\n\nThis endpoint allows users to delete an existing contact by sending an HTTP DELETE request to `/contatos/{id}`, where `{id}` is the unique identifier of the contact to be deleted.\n\n### Purpose\n\nThe purpose of this request is to remove a specific contact from the system.\n\n### Request Parameters\n\nThis request does not require a body. The contact to be deleted is specified by the URL parameter.\n\n### Authentication and Headers\n\n- Ensure that you include the necessary authentication headers as per your API's requirements.\n    \n\n### Response Structure\n\nUpon a successful request, the server responds with a status code of 200. If the contact is not found, the server may respond with a status code of 404.\n\n### Example Request\n\n``` http\nDELETE http://localhost:8080/contatos/2\n\n ```\n\n### Example Response\n\n``` xml\n<error>Contact not found</error>\n\n ```"
+			},
+			"response": []
+		}
+	]
+}
